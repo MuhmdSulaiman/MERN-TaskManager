@@ -1,0 +1,101 @@
+/* tasklist.css - cleaned & minimal */
+:root{
+  --bg:#ffffff;
+  --muted:#6b7280;
+  --accent:#1877f2;
+  --sidebar-width:364px;
+  --radius:8px;
+  font-family: 'Poppins', system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+}
+
+.tl-page { display:flex; min-height:100vh; background:var(--bg); }
+
+/* sidebar */
+.tl-sidebar {
+  width: var(--sidebar-width);
+  border-right: 1px solid rgba(173,181,189,0.2);
+  padding: 28px 20px;
+  box-sizing:border-box;
+}
+.tl-top { display:flex; align-items:center; gap:12px; margin-bottom: 18px; }
+.logo-box { width:58px; height:58px; border-radius:10px; background:var(--accent); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:700; }
+.brand { font-weight:700; font-size:24px; }
+
+/* calendar card */
+.calendar-card {
+  background:#fff;
+  border-radius:var(--radius);
+  padding:16px;
+  width:100%;
+  box-sizing:border-box;
+  box-shadow: 0 1px 0 rgba(0,0,0,0.02);
+  margin-bottom:24px;
+}
+.cal-header { display:flex; justify-content:center; align-items:center; gap:8px; margin-bottom:10px; color:var(--muted); }
+.calendar-grid { display:grid; grid-template-columns: repeat(7,1fr); gap:8px; }
+.cal-weekday { font-size:11px; color: rgba(30,30,30,0.6); text-align:center; padding-bottom:4px; }
+.cal-cell {
+  background: #fff;
+  border-radius: 8px;
+  height: 40px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+  border: none;
+  cursor: pointer;
+}
+.cal-cell.muted { opacity: 0.35; }
+.cal-cell.selected { background: rgba(24,119,242,0.14); box-shadow: 0 4px 8px rgba(24,119,242,0.08); }
+.cal-day-number { font-size: 14px; }
+.cal-dot { position:absolute; bottom:6px; width:6px; height:6px; border-radius:50%; background:var(--accent); }
+
+/* small controls */
+.cal-nav-btn { background:transparent; border:none; cursor:pointer; font-size:18px; }
+.cta-small { padding:8px 12px; border-radius:8px; background:var(--accent); color:#fff; border:none; cursor:pointer; }
+
+/* sidebar lists */
+.sidebar-section { margin-bottom:18px; }
+.section-title { font-weight:700; font-size:16px; color:#343a40; margin-bottom:10px; }
+.sidebar-item { background:transparent; padding:14px; border-radius:8px; margin-bottom:8px; display:flex; justify-content:space-between; align-items:center; font-size:16px; }
+.sidebar-item.selected { background: rgba(255,238,147,0.6); }
+
+/* main area */
+.tl-main { flex:1; position:relative; padding: 24px 36px; box-sizing:border-box; min-height:100vh; }
+.tl-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:18px; }
+.page-title { font-size:32px; font-weight:700; color:#212529; margin:0; }
+.header-controls { display:flex; align-items:center; gap:12px; }
+.icon-btn { background:transparent; border:none; font-size:18px; cursor:pointer; }
+.avatar { width:36px; height:36px; border-radius:50%; }
+
+/* tasks list */
+.tl-content { padding-top:8px; }
+.tasks-list { display:flex; flex-direction:column; gap:12px; }
+.task-row { display:flex; align-items:center; justify-content:space-between; padding:14px; border-radius:8px; cursor:pointer; }
+.task-row.task-selected { background: rgba(255,238,147,0.6); }
+.task-row.task-normal { background: rgba(215,236,254,0.6); }
+.task-left { display:flex; align-items:center; gap:12px; }
+.task-left input[type="checkbox"] { width:18px; height:18px; cursor:pointer; }
+.task-icon { width:24px; height:24px; display:flex; align-items:center; justify-content:center; }
+.task-title { font-size:16px; }
+.task-right .due { color:var(--muted); font-size:13px; }
+
+/* misc */
+.empty { color: var(--muted); padding:20px; }
+
+/* floating add button */
+.fab {
+  position: fixed;
+  right: 28px;
+  bottom: 28px;
+  width:56px; height:56px; border-radius:999px;
+  background:#fff; border:1px solid rgba(0,0,0,0.08);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+  font-size:28px; display:flex; align-items:center; justify-content:center; cursor:pointer;
+}
+
+/* responsive */
+@media (max-width:900px) {
+  .tl-sidebar { display:none; }
+  .tl-main { padding: 16px; }
+}
